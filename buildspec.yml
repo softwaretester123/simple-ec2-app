@@ -1,0 +1,18 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - npm ci
+  pre_build:
+    commands:
+      - npm test
+artifacts:
+  files:
+    - '**/*'
+  exclude-paths:
+    - 'terraform/**/*'
+    - 'node_modules/**/*'
+    - '.git/**/*'
